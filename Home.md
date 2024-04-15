@@ -1,1 +1,1 @@
-Welcome to the 502-3-Study wiki!
+## -💛3조의 Study💛-
