@@ -65,3 +65,4 @@ public class Student { //클래스 정의(classname: exam01.Student)
 
 
 1. 안녕
+2. 하세용
