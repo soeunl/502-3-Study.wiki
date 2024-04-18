@@ -60,3 +60,8 @@ public class Student { //클래스 정의(classname: exam01.Student)
     }
 }  
 ```
+
+## static 변수
+
+
+1. 안녕
