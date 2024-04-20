@@ -220,6 +220,92 @@ Person personKim = new Person(“김유신", 85, 180);
 ```
 위의 코드는 첫번째로 정의했던 코드와 똑같이 작동하지만
 코드 작성이 더 간편하기때문에, 코드도 간결하고 사용하기도 편리합니다.
+-----------------------
+
+*정보은닉*
+
+객체 지향 프로그램에서는 예약어를 통해서 내부의 변수나 메서드 생성자에 대한 접근을 제한 할수 있는데 이러한 예약어를 접근제어자 라고 한다
+
+*이거 외워야함*
+
+-접근제어자-
+
+public : 외부 클래스 어디에서나 접근할수 있다. 
+
+protected : 같은 패키지 내부와 상속 관계의 클래스에서만  접근할수 있고 
+
+                    그외 클래스에서는 접근 할수 없다. 
+
+아무것도 없는경우 : default 이며 같은 패키지 내부에서만 접근할수 있다. 
+
+private : 같은 클래스 내부에서만 접근 할수 있다. 
+
+
+
+
+-코드 예제 
+
+EX)  private
+
+```
+public class Student {
+	int studentID;
+	private String studentName; // studentName 변수를 private으로 선언
+	int grade;
+	String address;
+}
+```
+
+이렇게 되면 접근제어자가 private 이기 때문에 외부에서 접근을 못함 
+
+---
+
+```
+public class StudentTest {
+	public static void main(String[] args) {
+		Student studentLee = new Student();
+		studentLee.studentName = "이상원"; // 오류발생
+	}
+}
+```
+
+위 코드 같은경우 studentName 변수의 접근제어자가 public일때는 외부 클래스에서  이 변수에 접근이 가능했지만 private으로 바뀌면서 접근이 제한이 됨. 
+그래서 오류가 발생.
+
+---
+
+get(  ) , set (  )  메서드 
+
+• private으로 선언한 studentName 변수를 외부 코드에서 사용하려면 public 메서드를 제공해야 한다.
+
+이때 외부 코드에서 사용할수 있고 public메서드를 제공할수 있게 해주는것이 
+
+get() , set() 메서드 이다. 
+
+
+
+EX) 오류 해결 코드 
+
+```
+public class StudentTest {
+	public static void main(String[] args) {
+		Student studentLee = new Student();
+		//studentLee.studentName = "이상원"; // 오류발생
+		
+		// setStudentName() 메서드 활용해 private 변수에 접근 가능
+		studentLee.setStudentName("이상원");
+		
+		System.out.println(studentLee.getStudentName());
+	}
+}
+```
+
+*결론
+
+클래스 내부에서 사용할 변수나 메서드는 private으로 선언해서 외부에서 접근하지 못하도록 차단! (오류도 방지할수 있음 )  이것을 정보은닉이라고 부릅니다.
+
+하지만 변수를 사용할려면 public메서드를 제공해야 하는데 이때 외부에서도 가지고 올수 있게 하는것이 get( ) , set( ) 메서드 입니다.
+-------------------------
 
 
 
