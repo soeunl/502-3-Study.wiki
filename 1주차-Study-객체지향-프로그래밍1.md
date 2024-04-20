@@ -93,7 +93,7 @@ public class Student { //클래스 정의(classname: exam01.Student)
 
 생성자 를 만들어볼까요?
 
-package constructor;
+ ```package constructor;
 
 public class Person{
 String name;  
