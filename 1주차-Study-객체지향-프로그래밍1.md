@@ -99,7 +99,8 @@ public class Person{
 String name;  
 float height;  
 float weight;
-} ```
+} 
+```
 
 이름과 몸무게, 키를 가지고 있는 설계도를 참조해서
 
