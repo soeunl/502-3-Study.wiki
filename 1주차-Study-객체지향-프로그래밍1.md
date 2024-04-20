@@ -84,6 +84,138 @@ public class Student { //클래스 정의(classname: exam01.Student)
 
 ## static 변수
 
+#생성자란 무엇인가?
+
+생성자는 설계도(설계도)를 기반으로 일꾼입니다.
+
+생성자의 목적은 객체의 초기화이며, 객체가 만들어질 때 필요한 작업들을 처리해줍니다.
+예를들어, 객체가 사용될 때 초기값을 설정하거나, 필수적인 작업을 합니다.
+
+생성자 를 만들어볼까요?
+
+package constructor;
+
+public class Person{
+String name;  
+float height;  
+float weight;
+}
+
+이름과 몸무게, 키를 가지고 있는 설계도를 참조해서
+
+package constructor;
+
+public class PersonTest {
+	public static void main(String[ ] args) {
+		Person personLee = new Person();
+	}
+}
+
+personLee 라는 사람을 만듭니다. 아직 매개변수가 정해지지 않아서 어느하나 값을 가지고 있지는 않지만, 이름과 몸무게와 키를 가질 수 있는 인스턴스가 되었습니다.
+
+
+하지만 두번째 코드를 보면 new 연산자를 사용하고 있는데 new 연산자는 이미 있는 객체를 새롭게 다른 객체로 생성하는 역할을 한다는 점을 보면, 이상하지 않나요? 
+
+사실 숨겨진 기능이 있습니다. 바로 디폴트 생성자(default)입니다.
+
+우리가 클래스를 정의하는 이유는 뭘까요?? → 바로 객체를 만들기 위함이죠
+그래서 자바컴파일러는 클래스에 따로 생성자매서드를 작성하지 않는다면 컴파일할때 자동적으로 매개변수가 없고 구현코드도 없는 디폴트 생성자를 만들어주게 됩니다.
+
+public Person() {    } ← 이런식으로 말이죠
+
+
+##여기서잠깐!
+여기서 또 한가지 알 수있는점은 바로 ‘생성자’는 함수이지만 리턴 값이 정의하지 않는다는 것인데요
+그 이유는 바로 함수의 리턴값이 주소값이기 때문입니다. 
+객체를 만들었는데 이 객체를 이용하기 위해서는 불러야하는데 주소값이 없으면 부를 수가 없기때문에 필수적으로 주소값을 리턴해주게됩니다.
+그래서 리턴값을 설정해버리면 오류가나니 주의하세요!
+
+하지만 필요한 경우 우리가 직접 class에 생성자를 추가할 수가 있습니다.
+아래의 코드는 String형 매개변수를 하나 입력받아서 이름을 지정합니다
+
+
+package constructor;
+
+public class Person {
+	String name;
+	float height;
+float weight;
+}
+
+public Person(String pname){
+		name=pname;
+}
+}
+
+근데 이 만들어진 인스턴스를 기반으로 new 생성자를 사용하려 하는데 오류가 납니다!
+
+package constructor;
+
+public class PersonTest {
+	public static void main(String[ ] args) {
+	Person personLee = new Person();
+}
+}
+
+이유는 바로 위에 정의했던 클래스에서 이름이라는 매개변수를 가진 생성자가 디폴트 생성자이기 때문에 매개변수를 비운 상태로 만들게 된다면 
+new 연산자는 자신이 보고 복사할 객체를 찾지 못하기 때문에 오류가 나게되는겁니다.
+
+그럼 어떻게 해결할 수 있을까요? 방법은 두가지 입니다.
+앞에 이름을 매개변수로 적은 기본생성자에서 매개변수를 제거합니다.
+new연산자를 사용할때 ()안에 이름 매개변수를 넣어줍니다.
+
+하지만 우리가 굳이 기본연산자를 한개만 사용해야할까요? 어떤객체에는 이름만 넣어야 될때가 있고
+어떤 객체는 이름과 키를 넣어야 할 때가 있지 않을까요?
+
+그래서 자바에선 우리가 위에서 오류로 공부해보았던 생성자들을 한번에 정리해서 클래스에 정의할 수가 있습니다.
+말인 즉 클래스 자체에서 생성자의 종류 자체를 여러개로 정의해 놓는다면 우리가 매개변수를 넣던 안넣던 오류없이 생성할 수 있다는 의미입니다!
+
+예시로 보겠습니다.
+
+
+package constructor;
+
+public class Person {
+String name;
+	float height;
+float weight;
+}
+
+public Person( ) {  }
+
+public Person(String pname) {
+		name = pname;
+}
+}
+
+이런식으로 한 클래스 안에 같은 Person이라는 이름으로 매개변수가 다른 생성자들을 정의해봤습니다.
+우리는 이러한 방식을 생성자 오버로드라고 부릅니다(constructor overload)
+꼭 두개만이 아니더라도 매개변수를 추가해서 사용할 수 있습니다!
+
+마지막으로 매개변수가 있는 생성자를 작성하는 법에 2가지에 대해 알아보겠습니다.
+
+첫번째는 한개씩 정리해주는 방식입니다.
+package constructor;
+
+public class PersonTest{
+	public static void main(String[ ] args) {
+		Person personKim = new Person();
+		personKim.name = “김유신";
+		personKim.weight = 85;
+		personKim.height = 180;
+
+}
+}
+
+두번째 방법은 한번에 정리하는 방식입니다.
+
+Person personKim = new Person(“김유신", 85, 180);
+
+위의 코드는 첫번째로 정의했던 코드와 똑같이 작동하지만
+코드 작성이 더 간편하기때문에, 코드도 간결하고 사용하기도 편리합니다.
+
+
+
 # this 예약어
 ##### * 예약어? 자바에 등록되어 있어 의미가 약속되어있는 명령어
 
