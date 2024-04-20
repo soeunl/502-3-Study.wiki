@@ -104,13 +104,14 @@ float weight;
 
 이름과 몸무게, 키를 가지고 있는 설계도를 참조해서
 
-package constructor;
+```package constructor;
 
 public class PersonTest {
 	public static void main(String[ ] args) {
 		Person personLee = new Person();
 	}
 }
+```
 
 personLee 라는 사람을 만듭니다. 아직 매개변수가 정해지지 않아서 어느하나 값을 가지고 있지는 않지만, 
 이름과 몸무게와 키를 가질 수 있는 인스턴스가 되었습니다.
@@ -135,7 +136,7 @@ public Person() {    } ← 이런식으로 말이죠
 하지만 필요한 경우 우리가 직접 class에 생성자를 추가할 수가 있습니다.
 아래의 코드는 String형 매개변수를 하나 입력받아서 이름을 지정합니다
 
-
+```
 package constructor;
 
 public class Person {
@@ -148,16 +149,18 @@ public Person(String pname){
 		name=pname;
 }
 }
+```
 
 근데 이 만들어진 인스턴스를 기반으로 new 생성자를 사용하려 하는데 오류가 납니다!
 
-package constructor;
+```package constructor;
 
 public class PersonTest {
 	public static void main(String[ ] args) {
 	Person personLee = new Person();
 }
 }
+```
 
 이유는 바로 위에 정의했던 클래스에서 이름이라는 매개변수를 가진 생성자가 디폴트 생성자이기 때문에 매개변수를 비운 상태로 만들게 된다면 
 new 연산자는 자신이 보고 복사할 객체를 찾지 못하기 때문에 오류가 나게되는겁니다.
@@ -174,7 +177,7 @@ new연산자를 사용할때 ()안에 이름 매개변수를 넣어줍니다.
 
 예시로 보겠습니다.
 
-
+```
 package constructor;
 
 public class Person {
@@ -189,7 +192,7 @@ public Person(String pname) {
 		name = pname;
 }
 }
-
+```
 이런식으로 한 클래스 안에 같은 Person이라는 이름으로 매개변수가 다른 생성자들을 정의해봤습니다.
 우리는 이러한 방식을 생성자 오버로드라고 부릅니다(constructor overload)
 꼭 두개만이 아니더라도 매개변수를 추가해서 사용할 수 있습니다!
@@ -197,6 +200,7 @@ public Person(String pname) {
 마지막으로 매개변수가 있는 생성자를 작성하는 법에 2가지에 대해 알아보겠습니다.
 
 첫번째는 한개씩 정리해주는 방식입니다.
+```
 package constructor;
 
 public class PersonTest{
@@ -208,11 +212,12 @@ public class PersonTest{
 
 }
 }
+```
 
 두번째 방법은 한번에 정리하는 방식입니다.
-
+```
 Person personKim = new Person(“김유신", 85, 180);
-
+```
 위의 코드는 첫번째로 정의했던 코드와 똑같이 작동하지만
 코드 작성이 더 간편하기때문에, 코드도 간결하고 사용하기도 편리합니다.
 
